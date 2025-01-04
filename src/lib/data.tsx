@@ -229,6 +229,42 @@ export const PROJECTS: ProjectDetails[] = [
       'TDA 2030A',
     ],
   },
+  {
+    name: 'Stereo 35W amplifier',
+    description:
+      'Worked as a team of 2 for a stereo amplifier with a power of 35W per channel using a TDA 2030A IC.',
+    url: '/',
+    previewImage: ProjectAmplifier,
+    technologies: [
+      'Amplifier',
+      'Electronics',
+      'TDA 2030A',
+    ],
+  },
+  {
+    name: 'Stereo 35W amplifier',
+    description:
+      'Worked as a team of 2 for a stereo amplifier with a power of 35W per channel using a TDA 2030A IC.',
+    url: '/',
+    previewImage: ProjectAmplifier,
+    technologies: [
+      'Amplifier',
+      'Electronics',
+      'TDA 2030A',
+    ],
+  },
+  {
+    name: 'Stereo 35W amplifier',
+    description:
+      'Worked as a team of 2 for a stereo amplifier with a power of 35W per channel using a TDA 2030A IC.',
+    url: '/',
+    previewImage: ProjectAmplifier,
+    technologies: [
+      'Amplifier',
+      'Electronics',
+      'TDA 2030A',
+    ],
+  },
 
 ];
 

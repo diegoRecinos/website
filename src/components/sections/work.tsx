@@ -9,18 +9,19 @@ import ProjectDetails from '@/components/data-display/project-details';
 import { PROJECTS } from '@/lib/data';
 
 const WorkSection = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const projectsPerPage = 4;
+  const [currentPage, setCurrentPage] = useState(0);
+  
+  const totalPages = Math.ceil(PROJECTS.length / projectsPerPage);
+  const startIndex = currentPage * projectsPerPage;
+  const visibleProjects = PROJECTS.slice(startIndex, startIndex + projectsPerPage);
 
-  const nextProject = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === PROJECTS.length - 1 ? 0 : prevIndex + 1
-    );
+  const nextPage = () => {
+    setCurrentPage((prev) => (prev === totalPages - 1 ? 0 : prev + 1));
   };
 
-  const previousProject = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? PROJECTS.length - 1 : prevIndex - 1
-    );
+  const previousPage = () => {
+    setCurrentPage((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
   };
 
   return (
@@ -35,58 +36,57 @@ const WorkSection = () => {
       </div>
       
       <div className="relative mt-8">
-        {/* Navigation Arrows */}
-        <button
-          onClick={previousProject}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
-          aria-label="Previous project"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-        
-        <button
-          onClick={nextProject}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
-          aria-label="Next project"
-        >
-          <ChevronRight className="w-6 h-6" />
-        </button>
+        {totalPages > 1 && (
+          <>
+            {/* Navigation Arrows */}
+            <button
+              onClick={previousPage}
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:left-8"
+              aria-label="Previous projects"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            
+            <button
+              onClick={nextPage}
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:right-8"
+              aria-label="Next projects"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </>
+        )}
 
-        {/* Project Display */}
-        <div className="overflow-hidden">
+        {/* Projects Display */}
+        <div className="overflow-hidden px-12 lg:px-16">
           <div 
-            className="transition-transform duration-300 ease-in-out"
-            style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+            className="transition-transform duration-300 ease-in-out space-y-8"
           >
-            <div className="flex">
-              {PROJECTS?.map((project, index) => (
-                <div 
-                  key={index}
-                  className="w-full flex-shrink-0"
-                >
-                  <ProjectDetails
-                    {...project}
-                    layoutType={index % 2 === 0 ? 'default' : 'reverse'}
-                  />
-                </div>
-              ))}
-            </div>
+            {visibleProjects.map((project, index) => (
+              <ProjectDetails
+                key={startIndex + index}
+                {...project}
+                layoutType={(startIndex + index) % 2 === 0 ? 'default' : 'reverse'}
+              />
+            ))}
           </div>
         </div>
 
-        {/* Dots Navigation */}
-        <div className="flex justify-center gap-2 mt-4">
-          {PROJECTS?.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                currentIndex === index ? 'bg-blue-500' : 'bg-gray-300'
-              }`}
-              aria-label={`Go to project ${index + 1}`}
-            />
-          ))}
-        </div>
+        {/* Page Dots */}
+        {totalPages > 1 && (
+          <div className="flex justify-center gap-2 mt-8">
+            {[...Array(totalPages)].map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentPage(index)}
+                className={`w-2 h-2 rounded-full transition-colors ${
+                  currentPage === index ? 'bg-blue-500' : 'bg-gray-300'
+                }`}
+                aria-label={`Go to page ${index + 1}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </Container>
   );
