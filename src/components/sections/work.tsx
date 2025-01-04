@@ -39,12 +39,13 @@ const WorkSection = () => {
         {totalPages > 1 && (
           <>
             {/* Navigation Arrows */}
+            
             <button
               onClick={previousPage}
               className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:left-8"
               aria-label="Previous projects"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-6 h-6" stroke="black" />
             </button>
             
             <button
@@ -52,8 +53,9 @@ const WorkSection = () => {
               className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:right-8"
               aria-label="Next projects"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-6 h-6" stroke="black" />
             </button>
+          
           </>
         )}
 
