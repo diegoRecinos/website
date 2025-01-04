@@ -25,7 +25,7 @@ const WorkSection = () => {
   };
 
   return (
-    <Container id="work" className="bg-gray-50">
+    <Container id="work" className="bg-black">
       <div className="flex flex-col items-center gap-4">
         <div className="self-center">
           <Tag label="Work" />
@@ -42,7 +42,7 @@ const WorkSection = () => {
             
             <button
               onClick={previousPage}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:left-8"
+              className="absolute left-1 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:left-100"
               aria-label="Previous projects"
             >
               <ChevronLeft className="w-6 h-6" stroke="black" />
@@ -50,7 +50,7 @@ const WorkSection = () => {
             
             <button
               onClick={nextPage}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:right-8"
+              className="absolute right-1 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:right-100"
               aria-label="Next projects"
             >
               <ChevronRight className="w-6 h-6" stroke="black" />
