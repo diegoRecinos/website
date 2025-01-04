@@ -206,7 +206,7 @@ export const PROJECTS: ProjectDetails[] = [
     name: 'Industrial process simulation Labview',
     description:
       'Worked as a team of 4 for a simulated an industrial process using Labview and Arduino with electro valves, termocouples, distance sensors and more.',
-    url: '/',
+    url: 'https://github.com/diegoRecinos/LabVIEW-arduino-system',
     previewImage: ProjectLabview,
     technologies: [
       'Arduino',
