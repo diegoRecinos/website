@@ -41,6 +41,7 @@ import ProjectSafeplace from '/public/images/project-safeplace.png';
 import ProjectCRUD from '/public/images/project-crud.png';
 import ProjectLabview from '/public/images/project-labview.png';
 import ProjectAmplifier from '/public/images/project-amplifier.png';
+import ProjectGolf from '/public/images/project-golf.png';
 
 import AvatarKrisztian from '/public/images/avatar-krisztian.png';
 import AvatarEugen from '/public/images/avatar-eugen.png';
@@ -170,22 +171,6 @@ export const EXPERIENCES: ExperienceDetails[] = [
 
 export const PROJECTS: ProjectDetails[] = [
   {
-    name: 'Javafx CRUD',
-    description:
-      'Javafx app for purchase transactions using CRUD operations and generating reports using SQL queries  for the user.',
-    url: 'https://github.com/diegoRecinos/CRUD-BancoCentral',
-    previewImage: ProjectCRUD,
-    technologies: [
-      'Java',
-      'Javafx',
-      'SQL server',
-      'JDB',
-      'Maven',
-      'Scene Builder',
-      'IntelliJ',
-    ],
-  },
-  {
     name: 'SafePlace',
     description:
       'Worked with a team of 3 for a platform for filing complaints mainly aimed for internal use in an organization to keep track of complaints.',
@@ -203,6 +188,35 @@ export const PROJECTS: ProjectDetails[] = [
     ],
   },
   {
+    name: 'Java game - Golf with design patterns',
+    description:
+      'As a team of 4 we implemented chain of responsibility, factory method, and decorator design patterns for a golf game and added random generated obstacles.',
+    url: '/',
+    previewImage: ProjectGolf,
+    technologies: [
+      'Maven',
+      'Design patterns',
+      'Vanilla Java',
+    ],
+  },
+  {
+    name: 'Javafx CRUD',
+    description:
+      'Javafx app for purchase transactions using CRUD operations and generating reports using SQL queries  for the user.',
+    url: 'https://github.com/diegoRecinos/CRUD-BancoCentral',
+    previewImage: ProjectCRUD,
+    technologies: [
+      'Java',
+      'Javafx',
+      'SQL server',
+      'JDB',
+      'Maven',
+      'Scene Builder',
+      'IntelliJ',
+    ],
+  },
+
+  {
     name: 'Industrial process simulation Labview',
     description:
       'Worked as a team of 4 for a simulated an industrial process using Labview and Arduino with electro valves, termocouples, distance sensors and more.',
@@ -217,6 +231,7 @@ export const PROJECTS: ProjectDetails[] = [
       'Electronics',
     ],
   },
+
   {
     name: 'Stereo 35W amplifier',
     description:
@@ -229,42 +244,7 @@ export const PROJECTS: ProjectDetails[] = [
       'TDA 2030A',
     ],
   },
-  {
-    name: 'Stereo 35W amplifier',
-    description:
-      'Worked as a team of 2 for a stereo amplifier with a power of 35W per channel using a TDA 2030A IC.',
-    url: '/',
-    previewImage: ProjectAmplifier,
-    technologies: [
-      'Amplifier',
-      'Electronics',
-      'TDA 2030A',
-    ],
-  },
-  {
-    name: 'Stereo 35W amplifier',
-    description:
-      'Worked as a team of 2 for a stereo amplifier with a power of 35W per channel using a TDA 2030A IC.',
-    url: '/',
-    previewImage: ProjectAmplifier,
-    technologies: [
-      'Amplifier',
-      'Electronics',
-      'TDA 2030A',
-    ],
-  },
-  {
-    name: 'Stereo 35W amplifier',
-    description:
-      'Worked as a team of 2 for a stereo amplifier with a power of 35W per channel using a TDA 2030A IC.',
-    url: '/',
-    previewImage: ProjectAmplifier,
-    technologies: [
-      'Amplifier',
-      'Electronics',
-      'TDA 2030A',
-    ],
-  },
+
 
 ];
 

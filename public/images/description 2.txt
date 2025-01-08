@@ -1,0 +1,3 @@
+Project description. Build a software using LabVIEW and Arduino to monitor and control a tank
+My role. Team lead
+ Monitor and control a tank via phone and computer 
