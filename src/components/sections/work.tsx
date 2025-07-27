@@ -16,13 +16,30 @@ const WorkSection = () => {
   const startIndex = currentPage * projectsPerPage;
   const visibleProjects = PROJECTS.slice(startIndex, startIndex + projectsPerPage);
 
+  const scrollToWork = () => {
+  const section = document.getElementById("work");
+  if (section) {
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+};
+
+
   const nextPage = () => {
-    setCurrentPage((prev) => (prev === totalPages - 1 ? 0 : prev + 1));
+    setCurrentPage((prev) => {
+      const next = prev === totalPages - 1 ? 0 : prev + 1;
+      setTimeout(scrollToWork, 100); // Esperamos un poco para que el DOM actualice
+      return next;
+    });
   };
 
   const previousPage = () => {
-    setCurrentPage((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
+    setCurrentPage((prev) => {
+      const next = prev === 0 ? totalPages - 1 : prev - 1;
+      setTimeout(scrollToWork, 100);
+      return next;
+    });
   };
+
 
   return (
     <Container id="work" className="bg-black">
@@ -76,7 +93,13 @@ const WorkSection = () => {
             {[...Array(totalPages)].map((_, index) => (
               <button
                 key={index}
-                onClick={() => setCurrentPage(index)}
+                
+                
+                onClick={() => {
+                  setCurrentPage(index);
+                  setTimeout(scrollToWork, 100);
+                }}
+
                 className={`w-2 h-2 rounded-full transition-colors ${
                   currentPage === index ? 'bg-blue-500' : 'bg-gray-300'
                 }`}
