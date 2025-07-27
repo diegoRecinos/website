@@ -5,6 +5,7 @@ import pfpgithub from 'public/images/pfp-github.jpg';
 import pfp from 'public/images/pfp_2024_no_bg.png';
 import pfpIcon from 'public/images/pfp-icon.png';
 import originalPfp from 'public/images/original_crop.jpg';
+import pfp_n from 'public/images/pfp_n.jpeg';
 
 import SocialIcons from '@/components/data-display/social-icons';
 import Typography from '@/components/general/typography';
@@ -18,8 +19,8 @@ const HeroSection = () => {
         <div className="flex items-center justify-center md:order-last md:flex-grow md:justify-end">
           <div className="relative h-[300px] w-[280px] md:h-[360px] md:w-[320px]">
             <Image
-              src={originalPfp}
-              alt="Headshot of Sagar"
+              src={pfp_n}
+              alt="Headshot"
               className="absolute z-10 h-[280px] w-[240px] border-8 border-gray max-md:left-5 md:left-0 md:top-0 md:h-[320px] md:w-[280px]"
               style={{ objectFit: 'cover' }}
             ></Image>
