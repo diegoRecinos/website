@@ -34,36 +34,32 @@ const WorkSection = () => {
           Some of my projects I have built:
         </Typography>
       </div>
-      
+
       <div className="relative mt-8">
+        {/* Flechas en la parte superior del carrusel */}
         {totalPages > 1 && (
-          <>
-            {/* Navigation Arrows */}
-            
+          <div className="flex justify-between items-center mb-4 px-4 sm:px-8">
             <button
               onClick={previousPage}
-              className="absolute left-1 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:left-100"
+              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
               aria-label="Previous projects"
             >
               <ChevronLeft className="w-6 h-6" stroke="black" />
             </button>
-            
+
             <button
               onClick={nextPage}
-              className="absolute right-1 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors lg:right-100"
+              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
               aria-label="Next projects"
             >
               <ChevronRight className="w-6 h-6" stroke="black" />
             </button>
-          
-          </>
+          </div>
         )}
 
         {/* Projects Display */}
-        <div className="overflow-hidden px-12 lg:px-16">
-          <div 
-            className="transition-transform duration-300 ease-in-out space-y-8"
-          >
+        <div className="overflow-hidden px-4 sm:px-12 lg:px-16">
+          <div className="transition-transform duration-300 ease-in-out space-y-8">
             {visibleProjects.map((project, index) => (
               <ProjectDetails
                 key={startIndex + index}
