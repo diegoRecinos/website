@@ -4,8 +4,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  //basePath: '/website',
-  //assetPrefix: '/website/',
-  //trailingSlash: true,
+  basePath: '/website',
+  assetPrefix: '/website/',
+  trailingSlash: true,
 };
 module.exports = nextConfig;
