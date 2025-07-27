@@ -18,16 +18,17 @@ const WorkSection = () => {
 
   const scrollToWork = () => {
   const section = document.getElementById("work");
-  if (section) {
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-};
+    if (section) {
+      section.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  };
+
 
 
   const nextPage = () => {
     setCurrentPage((prev) => {
       const next = prev === totalPages - 1 ? 0 : prev + 1;
-      setTimeout(scrollToWork, 100); // Esperamos un poco para que el DOM actualice
+      setTimeout(scrollToWork, 100); 
       return next;
     });
   };
