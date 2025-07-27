@@ -163,7 +163,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
     startDate: new Date(2021, 8),
     endDate: new Date(2021, 10),
     summary: [
-      'Installed software by scripts for government laptops for students.',
+      'Helped install software on goverment laptops for students with automated scripts.',
       'Load inventory.',
     ],
   },
