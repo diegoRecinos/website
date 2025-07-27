@@ -88,25 +88,41 @@ const WorkSection = () => {
           </div>
         </div>
 
-        {/* Page Dots */}
+        {/* Page Dots + Bottom Arrows */}
         {totalPages > 1 && (
-          <div className="flex justify-center gap-2 mt-8">
-            {[...Array(totalPages)].map((_, index) => (
-              <button
-                key={index}
-                
-                
-                onClick={() => {
-                  setCurrentPage(index);
-                  setTimeout(scrollToWork, 100);
-                }}
-
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  currentPage === index ? 'bg-blue-500' : 'bg-gray-300'
-                }`}
-                aria-label={`Go to page ${index + 1}`}
-              />
-            ))}
+          <div className="flex items-center justify-center gap-4 mt-8">
+            {/* Left arrow */}
+            <button
+              onClick={previousPage}
+              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+              aria-label="Previous projects"
+            >
+              <ChevronLeft className="w-6 h-6" stroke="black" />
+            </button>
+            {/* Dots */}
+            <div className="flex gap-2">
+              {[...Array(totalPages)].map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => {
+                    setCurrentPage(index);
+                    setTimeout(scrollToWork, 100);
+                  }}
+                  className={`w-2 h-2 rounded-full transition-colors ${
+                    currentPage === index ? 'bg-blue-500' : 'bg-gray-300'
+                  }`}
+                  aria-label={`Go to page ${index + 1}`}
+                />
+              ))}
+            </div>
+            {/* Right arrow */}
+            <button
+              onClick={nextPage}
+              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+              aria-label="Next projects"
+            >
+              <ChevronRight className="w-6 h-6" stroke="black" />
+            </button>
           </div>
         )}
       </div>
