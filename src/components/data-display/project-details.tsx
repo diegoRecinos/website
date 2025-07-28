@@ -1,3 +1,6 @@
+'use client';
+
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
 
@@ -18,8 +21,26 @@ const ProjectDetails = ({
   technologies,
   url,
   previewImage,
+  previewVideo,
   layoutType = 'default',
 }: ProjectDetailsProps) => {
+  const [isHovering, setIsHovering] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleMouseEnter = () => {
+    if (previewVideo && videoRef.current) {
+      setIsHovering(true);
+      videoRef.current.play();
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (previewVideo && videoRef.current) {
+      setIsHovering(false);
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+  };
   return (
     <Card className="mx-auto flex w-full max-w-6xl flex-col md:flex-row">
       {/* Image */}
@@ -32,12 +53,39 @@ const ProjectDetails = ({
         )}
       >
         <Link noCustomization href={url} externalLink>
-          <Image
-            src={previewImage}
-            alt={`${name} preview`}
-            className="shadow-lg transition-transform duration-500 md:hover:scale-105"
-            style={{ objectFit: 'cover' }}
-          />
+          <div 
+            className="relative overflow-hidden rounded-lg"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
+            <Image
+              src={previewImage}
+              alt={`${name} preview`}
+              className={`shadow-lg transition-all duration-500 md:hover:scale-105 ${
+                isHovering && previewVideo ? 'opacity-0' : 'opacity-100'
+              }`}
+              style={{ objectFit: 'cover' }}
+            />
+            {previewVideo && (
+              <video
+                ref={videoRef}
+                className={`absolute top-0 left-0 shadow-lg transition-all duration-500 ${
+                  isHovering ? 'opacity-100' : 'opacity-0'
+                }`}
+                style={{ 
+                  width: 'auto', 
+                  height: 'auto',
+                  maxWidth: '100%',
+                  maxHeight: '100%'
+                }}
+                muted
+                loop
+                playsInline
+              >
+                <source src={previewVideo} type="video/mp4" />
+              </video>
+            )}
+          </div>
         </Link>
       </div>
 

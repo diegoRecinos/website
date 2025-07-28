@@ -24,6 +24,7 @@ export type ProjectDetails = {
   url: string;
   previewImage: string | StaticImageData;
   technologies: string[];
+  previewVideo?: string;
 };
 
 export type TestimonialDetails = {

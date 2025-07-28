@@ -193,6 +193,7 @@ export const PROJECTS: ProjectDetails[] = [
       'As a team of 4 we implemented chain of responsibility, factory method, and decorator design patterns for a golf game and added random generated obstacles.',
     url: '/',
     previewImage: ProjectGolf,
+    previewVideo: '/videos/golf_video.mp4',
     technologies: [
       'Maven',
       'Design patterns',
