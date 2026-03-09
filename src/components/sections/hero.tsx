@@ -36,7 +36,10 @@ const HeroSection = () => {
               
             </Typography>
             <Typography>
-              I make things work
+              Software engineering student at José Simeón Cañas University (UCA)
+            </Typography>
+            <Typography>
+                I make things work
             </Typography>
           </div>
           <div className="flex flex-col gap-2">

@@ -37,8 +37,10 @@ import ProjectFiskil from '/public/images/project-fiskil.png';
 import ProjectWingie from '/public/images/project-wingie.png';
 import ProjectPepehousing from '/public/images/project-pepehousing.png';
 
+import wattmeterpanelpic from '/public/images/wattmeter-page.png';
 import ProjectSafeplace from '/public/images/project-safeplace.png';
 import ProjectCRUD from '/public/images/project-crud.png';
+import GymDBpic from '/public/images/gym-db-crop.png';
 import ProjectLabview from '/public/images/project-labview.png';
 import ProjectAmplifier from '/public/images/project-amplifier.png';
 import ProjectGolf from '/public/images/project-golf.png';
@@ -162,7 +164,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
     logoAlt: 'pbs logo',
     position: 'Employee',
     startDate: new Date(2021, 8),
-    endDate: new Date(2021, 10),
+    endDate: new Date(2021, 11),
     summary: [
       'Helped install software on goverment laptops for students with automated scripts.',
       'Load inventory.',
@@ -171,21 +173,39 @@ export const EXPERIENCES: ExperienceDetails[] = [
 ];
 
 export const PROJECTS: ProjectDetails[] = [
-  {
-    name: 'SafePlace',
+    {
+    name: 'Configurable alternating current (AC) wattmeter (website & circuit)',
     description:
-      'Worked with a team of 3 for a platform for filing complaints mainly aimed for internal use in an organization to keep track of complaints.',
+      'My teammate and I built a circuit and app for measuring and monitoring AC power from devices in real time',
+    url: 'https://safeplace.site',
+    previewImage: wattmeterpanelpic,
+    technologies: [
+      'MQTT',
+      'MQTT Server Docker Broker',
+      'Web',
+      'Javascript',
+      'Vite',
+      'ESP32',
+      'Voltage and current sensors',
+      
+    ],
+  },
+
+  {
+    name: 'SafePlace website frontend & backend',
+    description:
+      'Worked with a team of 3 for a complaints platform mainly aimed for internal use in an organization to keep track of them.',
     url: 'https://safeplace.site',
     previewImage: ProjectSafeplace,
     technologies: [
-      'React',
-      'JavaScript',
-      'Antd',
+      'API restful',
+      'Map API',
+      'DigitalOcean',
       'Nginx',
-      'Express.js',
       'MongoDB',
       'Docker',
-      'Vite',
+      'React',
+      'Express.js',
     ],
   },
   {
@@ -201,6 +221,7 @@ export const PROJECTS: ProjectDetails[] = [
       'Vanilla Java',
     ],
   },
+
   {
     name: 'Javafx CRUD',
     description:
@@ -215,6 +236,19 @@ export const PROJECTS: ProjectDetails[] = [
       'Maven',
       'Scene Builder',
       'IntelliJ',
+    ],
+  },
+
+    {
+    name: 'Gym SQL database',
+    description:
+      'As a team of 4 created a gym database and set up the logic to be managed, includes relevant views, audits, users and connection to power bi via sqlserver',
+    url: 'https://github.com/diegoRecinos/Admin-db-proyecto-catedra',
+    previewImage: GymDBpic,
+    technologies: [
+      'SQL server',
+      'Power Bi',
+      'SQL Server Management Studio',
     ],
   },
 
