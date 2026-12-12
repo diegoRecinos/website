@@ -9,36 +9,23 @@ import ProjectDetails from '@/components/data-display/project-details';
 import { PROJECTS } from '@/lib/data';
 
 const WorkSection = () => {
-  const projectsPerPage = 4;
+  const projectsPerPage = 3;
   const [currentPage, setCurrentPage] = useState(0);
-  
+
   const totalPages = Math.ceil(PROJECTS.length / projectsPerPage);
   const startIndex = currentPage * projectsPerPage;
   const visibleProjects = PROJECTS.slice(startIndex, startIndex + projectsPerPage);
 
-  const scrollToWork = () => {
-  const section = document.getElementById("work");
-    if (section) {
-      section.scrollIntoView({ behavior: "auto", block: "start" });
-    }
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
   };
 
-
-
   const nextPage = () => {
-    setCurrentPage((prev) => {
-      const next = prev === totalPages - 1 ? 0 : prev + 1;
-      setTimeout(scrollToWork, 100); 
-      return next;
-    });
+    goToPage(currentPage === totalPages - 1 ? 0 : currentPage + 1);
   };
 
   const previousPage = () => {
-    setCurrentPage((prev) => {
-      const next = prev === 0 ? totalPages - 1 : prev - 1;
-      setTimeout(scrollToWork, 100);
-      return next;
-    });
+    goToPage(currentPage === 0 ? totalPages - 1 : currentPage - 1);
   };
 
 
@@ -54,76 +41,86 @@ const WorkSection = () => {
       </div>
 
       <div className="relative mt-8">
-        {/* Flechas en la parte superior del carrusel */}
+        {/* Side Arrows (desktop) */}
         {totalPages > 1 && (
-          <div className="flex justify-between items-center mb-4 px-4 sm:px-8">
+          <>
             <button
+              type="button"
               onClick={previousPage}
-              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+              className="absolute left-0 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-gray/90 p-2.5 text-gray-900 shadow-md backdrop-blur-sm transition-colors hover:bg-gray-100 dark:border-gray-200/20 dark:bg-gray-100/90 dark:hover:bg-gray-200 lg:flex"
               aria-label="Previous projects"
             >
-              <ChevronLeft className="w-6 h-6" stroke="black" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
-
             <button
+              type="button"
               onClick={nextPage}
-              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+              className="absolute right-0 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-gray/90 p-2.5 text-gray-900 shadow-md backdrop-blur-sm transition-colors hover:bg-gray-100 dark:border-gray-200/20 dark:bg-gray-100/90 dark:hover:bg-gray-200 lg:flex"
               aria-label="Next projects"
             >
-              <ChevronRight className="w-6 h-6" stroke="black" />
+              <ChevronRight className="h-5 w-5" />
             </button>
-          </div>
+          </>
         )}
 
         {/* Projects Display */}
-        <div className="overflow-hidden px-4 sm:px-12 lg:px-16">
-          <div className="transition-transform duration-300 ease-in-out space-y-8">
-            {visibleProjects.map((project, index) => (
-              <ProjectDetails
-                key={startIndex + index}
-                {...project}
-                layoutType={(startIndex + index) % 2 === 0 ? 'default' : 'reverse'}
-              />
-            ))}
-          </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:px-14">
+          {visibleProjects.map((project, index) => (
+            <ProjectDetails
+              key={startIndex + index}
+              {...project}
+            />
+          ))}
         </div>
 
-        {/* Page Dots + Bottom Arrows */}
+        {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-4 mt-8">
-            {/* Left arrow */}
+          <nav
+            aria-label="Projects pagination"
+            className="mt-10 flex items-center justify-center gap-3"
+          >
             <button
+              type="button"
               onClick={previousPage}
-              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray px-3 py-2 text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-100 dark:border-gray-200/20 dark:bg-gray-100 dark:hover:bg-gray-200"
               aria-label="Previous projects"
             >
-              <ChevronLeft className="w-6 h-6" stroke="black" />
+              <ChevronLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Prev</span>
             </button>
-            {/* Dots */}
-            <div className="flex gap-2">
-              {[...Array(totalPages)].map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => {
-                    setCurrentPage(index);
-                    setTimeout(scrollToWork, 100);
-                  }}
-                  className={`w-2 h-2 rounded-full transition-colors ${
-                    currentPage === index ? 'bg-blue-500' : 'bg-gray-300'
-                  }`}
-                  aria-label={`Go to page ${index + 1}`}
-                />
-              ))}
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: totalPages }).map((_, index) => {
+                const isActive = currentPage === index;
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => goToPage(index)}
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-label={`Go to page ${index + 1}`}
+                    className={`h-9 min-w-[2.25rem] rounded-lg px-3 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-gray-900 text-gray dark:bg-gray-900 dark:text-gray-50'
+                        : 'border border-gray-200 bg-gray text-gray-700 hover:bg-gray-100 dark:border-gray-200/20 dark:bg-gray-100 dark:text-gray-700 dark:hover:bg-gray-200'
+                    }`}
+                  >
+                    {index + 1}
+                  </button>
+                );
+              })}
             </div>
-            {/* Right arrow */}
+
             <button
+              type="button"
               onClick={nextPage}
-              className="bg-white/80 p-2 rounded-full shadow-lg hover:bg-white transition-colors"
+              className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray px-3 py-2 text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-100 dark:border-gray-200/20 dark:bg-gray-100 dark:hover:bg-gray-200"
               aria-label="Next projects"
             >
-              <ChevronRight className="w-6 h-6" stroke="black" />
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="h-4 w-4" />
             </button>
-          </div>
+          </nav>
         )}
       </div>
     </Container>
