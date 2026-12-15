@@ -179,6 +179,7 @@ export const PROJECTS: ProjectDetails[] = [
       'My teammate and I built a circuit and app for measuring and monitoring AC power from devices in real time',
     url: 'https://safeplace.site',
     previewImage: wattmeterpanelpic,
+    collaborators: 2,
     technologies: [
       'MQTT',
       'MQTT Server Docker Broker',
@@ -197,6 +198,7 @@ export const PROJECTS: ProjectDetails[] = [
       'Worked with a team of 3 for a complaints platform mainly aimed for internal use in an organization to keep track of them.',
     url: 'https://safeplace.site',
     previewImage: ProjectSafeplace,
+    collaborators: 3,
     technologies: [
       'API restful',
       'Map API',
@@ -215,6 +217,7 @@ export const PROJECTS: ProjectDetails[] = [
     url: '/',
     previewImage: ProjectGolf,
     previewVideo: getAssetPath('videos/golf_video.mp4'),
+    collaborators: 4,
     technologies: [
       'Maven',
       'Design patterns',
@@ -228,6 +231,7 @@ export const PROJECTS: ProjectDetails[] = [
       'Javafx app for purchase transactions using CRUD operations and generating reports using SQL queries  for the user.',
     url: 'https://github.com/diegoRecinos/CRUD-BancoCentral',
     previewImage: ProjectCRUD,
+    collaborators: 1,
     technologies: [
       'Java',
       'Javafx',
@@ -245,6 +249,7 @@ export const PROJECTS: ProjectDetails[] = [
       'As a team of 4 created a gym database and set up the logic to be managed, includes relevant views, audits, users and connection to power bi via sqlserver',
     url: 'https://github.com/diegoRecinos/Admin-db-proyecto-catedra',
     previewImage: GymDBpic,
+    collaborators: 4,
     technologies: [
       'SQL server',
       'Power Bi',
@@ -258,6 +263,7 @@ export const PROJECTS: ProjectDetails[] = [
       'Worked as a team of 4 for a simulated an industrial process using Labview and Arduino with electro valves, termocouples, distance sensors and more.',
     url: 'https://github.com/diegoRecinos/LabVIEW-arduino-system',
     previewImage: ProjectLabview,
+    collaborators: 4,
     technologies: [
       'Arduino',
       'Electro valve',
@@ -274,11 +280,52 @@ export const PROJECTS: ProjectDetails[] = [
       'Worked as a team of 2 for a stereo amplifier with a power of 35W per channel using a TDA 2030A IC.',
     url: '/',
     previewImage: ProjectAmplifier,
+    collaborators: 2,
     technologies: [
       'Amplifier',
       'Electronics',
       'TDA 2030A',
     ],
+  },
+  {
+    name: 'Server for security in development environments',
+    description:
+      'Collaborative project using a virtual machine deploying it in the university infrastructure laboratories showing exploits vulnerabilities on apps and servers.',
+    url: 'https://github.com/Gaba3/Anonymonos_Proyecto_SED',
+    collaborators: 4,
+    technologies: ['Placeholder', 'GitHub'],
+  },
+  {
+    name: 'App list - Lissu',
+    description:
+      'Android mobile app for managing shopping lists and product reminders, featuring barcode scanning, nearby supermarket discovery, and user authentication.',
+    url: 'https://github.com/dalexander912/Lissu',
+    collaborators: 2,
+    technologies: ['Kotlin', 'Jetpack Compose', 'Express', 'ML Kit'],
+  },
+  {
+    name: 'Power BI Dashboard',
+    description:
+      'Software project exploring epsilon-delta concepts and problem solving.',
+    url: 'https://github.com/diegoRecinos/Proyecto-epsilon-delta',
+    collaborators: 3,
+    technologies: ['Placeholder', 'GitHub'],
+  },
+  {
+    name: 'Server Hardening',
+    description:
+      'Backend server focused on handling and protecting Personally Identifiable Information (PII) securely.',
+    url: 'https://github.com/diegoRecinos/seguridad-PII-server',
+    collaborators: 3,
+    technologies: ['Security', 'Backend', 'PII'],
+  },
+  {
+    name: 'Integrals Calculator using declarative paradigm',
+    description:
+      'Integral calculator built using declarative programming paradigms.',
+    url: 'https://github.com/diegoRecinos/calc-integrales-prog-declarativa',
+    collaborators: 3,
+    technologies: ['Declarative Programming', 'Math'],
   },
 
 

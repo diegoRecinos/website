@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, FolderGit2, Users } from 'lucide-react';
 
 import { ProjectDetails as ProjectDetailsType } from '@/lib/types';
 import Typography from '@/components/general/typography';
@@ -21,6 +21,7 @@ const ProjectDetails = ({
   url,
   previewImage,
   previewVideo,
+  collaborators,
 }: ProjectDetailsProps) => {
   const [isHovering, setIsHovering] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -41,7 +42,7 @@ const ProjectDetails = ({
   };
 
   return (
-    <Card className="flex h-full min-h-[540px] flex-col overflow-hidden rounded-t-none rounded-b-xl">
+    <Card className="flex h-[640px] flex-col overflow-hidden rounded-t-none rounded-b-xl">
       {/* Media */}
       <div className="border-b border-gray-100 bg-gray-50 dark:border-gray-200/20 dark:bg-gray-200">
         <Link noCustomization href={url} externalLink={url !== '/'}>
@@ -50,13 +51,22 @@ const ProjectDetails = ({
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            <Image
-              src={previewImage}
-              alt={`${name} preview`}
-              className={`h-full w-full object-cover transition-all duration-300 md:hover:scale-[1.02] ${
-                isHovering && previewVideo ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
+            {previewImage ? (
+              <Image
+                src={previewImage}
+                alt={`${name} preview`}
+                className={`h-full w-full object-cover transition-all duration-300 md:hover:scale-[1.02] ${
+                  isHovering && previewVideo ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-gray-100 to-gray-200 text-gray-500 dark:from-gray-200 dark:to-gray-300">
+                <FolderGit2 className="h-8 w-8 opacity-70" />
+                <span className="text-xs font-medium tracking-wide uppercase opacity-75">
+                  Preview Coming Soon
+                </span>
+              </div>
+            )}
             {previewVideo && (
               <video
                 ref={videoRef}
@@ -75,12 +85,12 @@ const ProjectDetails = ({
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col justify-between gap-4 p-6">
-        <div className="flex flex-col gap-3">
+      <div className="flex min-h-0 flex-1 flex-col justify-between gap-4 p-6">
+        <div className="flex min-h-0 flex-col gap-3">
           <Typography variant="subtitle" className="font-semibold text-gray-900">
             {name}
           </Typography>
-          <Typography className="text-sm">{description}</Typography>
+          <Typography className="line-clamp-4 text-sm">{description}</Typography>
         </div>
 
         <div className="flex flex-col gap-4 pt-2">
@@ -89,17 +99,27 @@ const ProjectDetails = ({
               <Tag key={index} label={technology} className="px-3 py-1 text-xs" />
             ))}
           </div>
-          {url && url !== '/' && (
-            <Link
-              href={url}
-              noCustomization
-              className="self-start rounded-lg p-1.5 hover:bg-gray-50 [&_svg]:stroke-gray-500 dark:hover:bg-gray-200"
-              externalLink
-              aria-label={`Open ${name}`}
-            >
-              <ExternalLink className="h-5 w-5" />
-            </Link>
-          )}
+          <div className="flex items-center gap-2">
+            {url && url !== '/' && (
+              <Link
+                href={url}
+                noCustomization
+                className="rounded-lg p-1.5 hover:bg-gray-50 [&_svg]:stroke-gray-500 dark:hover:bg-gray-200"
+                externalLink
+                aria-label={`Open ${name}`}
+              >
+                <ExternalLink className="h-5 w-5" />
+              </Link>
+            )}
+            {collaborators && (
+              <span className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-gray-500">
+                <Users className="h-4 w-4" />
+                <span>
+                  {collaborators} {collaborators === 1 ? 'collaborator' : 'collaborators'}
+                </span>
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </Card>
