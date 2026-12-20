@@ -38,6 +38,7 @@ import ProjectWingie from '/public/images/project-wingie.png';
 import ProjectPepehousing from '/public/images/project-pepehousing.png';
 
 import wattmeterpanelpic from '/public/images/wattmeter-page.png';
+import wattmetercircuitpic from '/public/images/img-circuit.png';
 import ProjectSafeplace from '/public/images/project-safeplace.png';
 import ProjectCRUD from '/public/images/project-crud.png';
 import GymDBpic from '/public/images/gym-db-crop.png';
@@ -179,6 +180,7 @@ export const PROJECTS: ProjectDetails[] = [
       'My teammate and I built a circuit and app for measuring and monitoring AC power from devices in real time',
     url: 'https://safeplace-frontend.onrender.com/',
     previewImage: wattmeterpanelpic,
+    previewImages: [wattmeterpanelpic, wattmetercircuitpic],
     collaborators: 2,
     technologies: [
       'MQTT',

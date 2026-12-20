@@ -23,6 +23,7 @@ export type ProjectDetails = {
   description: string;
   url: string;
   previewImage?: string | StaticImageData;
+  previewImages?: (string | StaticImageData)[];
   technologies: string[];
   previewVideo?: string;
   collaborators?: number;

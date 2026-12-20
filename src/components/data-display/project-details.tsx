@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { ExternalLink, FolderGit2, Users } from 'lucide-react';
 
@@ -20,11 +20,27 @@ const ProjectDetails = ({
   technologies,
   url,
   previewImage,
+  previewImages,
   previewVideo,
   collaborators,
 }: ProjectDetailsProps) => {
   const [isHovering, setIsHovering] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const images = previewImages?.length
+    ? previewImages
+    : previewImage
+      ? [previewImage]
+      : [];
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const interval = setInterval(() => {
+      setActiveImageIndex((prev) => (prev + 1) % images.length);
+    }, 7000);
+    return () => clearInterval(interval);
+  }, [images.length]);
 
   const handleMouseEnter = () => {
     if (previewVideo && videoRef.current) {
@@ -51,14 +67,21 @@ const ProjectDetails = ({
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            {previewImage ? (
-              <Image
-                src={previewImage}
-                alt={`${name} preview`}
-                className={`h-full w-full object-cover transition-all duration-300 md:hover:scale-[1.02] ${
-                  isHovering && previewVideo ? 'opacity-0' : 'opacity-100'
-                }`}
-              />
+            {images.length > 0 ? (
+              images.map((img, idx) => (
+                <Image
+                  key={idx}
+                  src={img}
+                  alt={`${name} preview ${idx + 1}`}
+                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 md:hover:scale-[1.02] ${
+                    isHovering && previewVideo
+                      ? 'opacity-0'
+                      : idx === activeImageIndex
+                        ? 'opacity-100'
+                        : 'opacity-0'
+                  }`}
+                />
+              ))
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-gray-100 to-gray-200 text-gray-500 dark:from-gray-200 dark:to-gray-300">
                 <FolderGit2 className="h-8 w-8 opacity-70" />
