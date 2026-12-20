@@ -177,7 +177,7 @@ export const PROJECTS: ProjectDetails[] = [
     name: 'Configurable alternating current (AC) wattmeter (website & circuit)',
     description:
       'My teammate and I built a circuit and app for measuring and monitoring AC power from devices in real time',
-    url: 'https://safeplace.site',
+    url: 'https://safeplace-frontend.onrender.com/',
     previewImage: wattmeterpanelpic,
     collaborators: 2,
     technologies: [
@@ -196,7 +196,7 @@ export const PROJECTS: ProjectDetails[] = [
     name: 'SafePlace website frontend & backend',
     description:
       'Worked with a team of 3 for a complaints platform mainly aimed for internal use in an organization to keep track of them.',
-    url: 'https://safeplace.site',
+    url: 'https://safeplace-frontend.onrender.com/',
     previewImage: ProjectSafeplace,
     collaborators: 3,
     technologies: [

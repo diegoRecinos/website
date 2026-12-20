@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { MapPin } from 'lucide-react';
+import { CheckCircle2, MapPin } from 'lucide-react';
 
 import pfpgithub from 'public/images/pfp-github.jpg';
 import pfp from 'public/images/pfp_2024_no_bg.png';
@@ -10,6 +10,25 @@ import pfp_n from 'public/images/pfp_n.jpeg';
 import SocialIcons from '@/components/data-display/social-icons';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
+
+const SPECIALTIES = [
+  {
+    title: 'Full-Stack Development',
+    detail: '',
+  },
+  {
+    title: 'Servers & DevOps',
+    detail: '',
+  },
+  {
+    title: 'Database Administration',
+    detail: '',
+  },
+  {
+    title: 'Backend & Systems',
+    detail: '',
+  },
+];
 
 const HeroSection = () => {
   return (
@@ -30,17 +49,28 @@ const HeroSection = () => {
 
         {/* Content */}
         <div className="flex max-w-3xl flex-grow flex-col justify-center gap-8 md:order-first md:items-start md:justify-center 2xl:gap-12">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-3">
             <Typography variant="h1">
               Hi, I&apos;m Recinos{''}
-              
             </Typography>
             <Typography>
               Software engineering student at José Simeón Cañas University (UCA)
             </Typography>
+            <Typography>I make things work</Typography>
             <Typography>
-                I make things work
+              I build, deploy, and maintain reliable software systems end-to-end.
             </Typography>
+            <ul className="mt-2 flex flex-col gap-2.5">
+              {SPECIALTIES.map((item) => (
+                <li key={item.title} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                  <Typography className="text-sm">
+                    <span className="font-semibold text-gray-900">{item.title}</span>{' '}
+                    {item.detail}
+                  </Typography>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="flex flex-col gap-2">
             <div className="flex gap-2">
